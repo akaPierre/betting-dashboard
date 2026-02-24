@@ -15,7 +15,7 @@ export function seedTestData() {
     odds: 2.1,
     stake: 50,
     status: "won",
-    settledAt: new Date(Date.now() - 86400000 * 5).toISOString(),
+    settledAt: new Date(Date.now() - 86400000 * 5),
   });
 
   store.createBet({
@@ -26,7 +26,7 @@ export function seedTestData() {
     odds: 1.91,
     stake: 30,
     status: "lost",
-    settledAt: new Date(Date.now() - 86400000 * 3).toISOString(),
+    settledAt: new Date(Date.now() - 86400000 * 5),
   });
 
   store.createBet({
@@ -36,7 +36,7 @@ export function seedTestData() {
     odds: 2.45,
     stake: 20,
     status: "won",
-    settledAt: new Date(Date.now() - 86400000 * 1).toISOString(),
+    settledAt: new Date(Date.now() - 86400000 * 5),
   });
 
   store.createBet({

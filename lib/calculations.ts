@@ -1,4 +1,5 @@
-import type { Bet } from "../types/bet";
+// import type { Bet } from "../types/bet";
+import type { Bet } from "@prisma/client";
 import type { BankrollConfig, BankrollMetrics } from "../types/bankroll";
 import type {
   DailyProfit,
@@ -22,7 +23,7 @@ export function calculateDailyProfit(bets: Bet[]): DailyProfit[] {
   const byDay = new Map<string, number>();
 
   for (const bet of settled) {
-    const day = bet.settledAt!.slice(0, 10); // "YYYY-MM-DD"
+    const day = bet.settledAt!.toISOString().slice(0, 10);
     byDay.set(day, (byDay.get(day) ?? 0) + bet.profit);
   }
 
@@ -90,7 +91,7 @@ export function calculateMonthlyPerformance(bets: Bet[]): MonthlyPerformance[] {
   const map = new Map<string, Bet[]>();
 
   for (const bet of settled) {
-    const month = bet.settledAt!.slice(0, 7); // "YYYY-MM"
+    const month = bet.settledAt!.toISOString().slice(0, 7);
     const list = map.get(month) ?? [];
     list.push(bet);
     map.set(month, list);
@@ -151,7 +152,7 @@ export function calculateROIOverTime(
     totalProfit = parseFloat((totalProfit + bet.profit).toFixed(2));
     totalStaked = parseFloat((totalStaked + bet.stake).toFixed(2));
     return {
-      date: bet.settledAt!.slice(0, 10),
+      date: bet.settledAt!.toISOString().slice(0, 10),
       roi: totalStaked > 0
         ? parseFloat((totalProfit / totalStaked).toFixed(4))
         : 0,

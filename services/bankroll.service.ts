@@ -2,16 +2,23 @@ import * as store from "../lib/store";
 import { calculateBankrollMetrics } from "../lib/calculations";
 import type { BankrollConfig, BankrollMetrics } from "../types/bankroll";
 
-export function getMetrics(): BankrollMetrics {
-  const config = store.getConfig();
-  const bets = store.getAllBets();
+/**
+ * Service layer for bankroll domain logic.
+ * Now fully async because the store uses Prisma.
+ */
+
+export async function getMetrics(): Promise<BankrollMetrics> {
+  const config = await store.getConfig();
+  const bets = await store.getAllBets();
   return calculateBankrollMetrics(config, bets);
 }
 
-export function getConfig(): BankrollConfig {
-  return store.getConfig();
+export async function getConfig(): Promise<BankrollConfig> {
+  return await store.getConfig();
 }
 
-export function updateConfig(input: Partial<BankrollConfig>): BankrollConfig {
-  return store.setConfig(input);
+export async function updateConfig(
+  input: Partial<BankrollConfig>
+): Promise<BankrollConfig> {
+  return await store.setConfig(input);
 }

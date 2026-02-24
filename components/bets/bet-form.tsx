@@ -115,16 +115,16 @@ export function BetForm({ open, onClose, onSubmit, editingBet }: BetFormProps) {
 
     const payload: CreateBetInput = {
       sport: form.sport,
-      league: form.league || undefined,
+      league: form.league || null,
       event: form.event.trim(),
       market: form.market.trim(),
       odds: parseFloat(form.odds),
       stake: parseFloat(form.stake),
       status: form.status,
       settledAt: form.settledAt
-        ? new Date(form.settledAt).toISOString()
-        : undefined,
-      notes: form.notes || undefined,
+        ? new Date(form.settledAt)
+        : null,
+      notes: form.notes || null,
     };
 
     await onSubmit(isEditing ? payload : payload);

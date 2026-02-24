@@ -4,7 +4,8 @@ import { Pencil, Trash2 } from "lucide-react";
 import { Button } from "../../components/ui/button";
 import { StatusBadge } from "./status-badge";
 import { formatCurrencyPlain, formatCurrency, formatOdds } from "../../lib/utils";
-import type { Bet } from "../../types/bet";
+// import type { Bet } from "../../types/bet";
+import type { Bet } from "@prisma/client";
 
 interface BetTableProps {
   bets: Bet[];

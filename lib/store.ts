@@ -1,6 +1,4 @@
-import { PrismaClient } from "@prisma/client";
-import type { Bet } from "../types/bet";
-import type { BankrollConfig } from "../types/bankroll";
+import { PrismaClient, BetStatus } from "@prisma/client";
 import { calculateProfit } from "./calculations";
 
 const globalForPrisma = global as unknown as {
@@ -14,18 +12,12 @@ if (process.env.NODE_ENV !== "production") {
   globalForPrisma.prisma = prisma;
 }
 
-/**
- * This file is now the persistence adapter.
- * If we ever replace Prisma with another DB,
- * ONLY this file changes.
- */
-
 /* ───────────────────────────────
    Bankroll
 ─────────────────────────────── */
 
-export async function getConfig(): Promise<BankrollConfig> {
-  const config = await prisma.bankrollConfig.upsert({
+export async function getConfig() {
+  return prisma.bankrollConfig.upsert({
     where: { id: 1 },
     update: {},
     create: {
@@ -35,13 +27,13 @@ export async function getConfig(): Promise<BankrollConfig> {
       currency: "R$",
     },
   });
-
-  return config;
 }
 
-export async function setConfig(
-  input: Partial<BankrollConfig>
-): Promise<BankrollConfig> {
+export async function setConfig(input: {
+  initialBankroll?: number;
+  unitSize?: number;
+  currency?: string;
+}) {
   return prisma.bankrollConfig.upsert({
     where: { id: 1 },
     update: input,
@@ -59,21 +51,29 @@ export async function setConfig(
    Bets
 ─────────────────────────────── */
 
-export async function getAllBets(): Promise<Bet[]> {
+export async function getAllBets() {
   return prisma.bet.findMany({
     orderBy: { createdAt: "desc" },
   });
 }
 
-export async function getBetById(id: string): Promise<Bet | null> {
+export async function getBetById(id: string) {
   return prisma.bet.findUnique({
     where: { id },
   });
 }
 
-export async function createBet(
-  input: Omit<Bet, "id" | "createdAt" | "profit">
-): Promise<Bet> {
+export async function createBet(input: {
+  sport: string;
+  league?: string | null;
+  event: string;
+  market: string;
+  odds: number;
+  stake: number;
+  status: BetStatus,
+  settledAt?: Date | null;
+  notes?: string | null;
+}) {
   const profit = calculateProfit(input);
 
   return prisma.bet.create({
@@ -86,8 +86,18 @@ export async function createBet(
 
 export async function updateBet(
   id: string,
-  input: Partial<Omit<Bet, "id" | "createdAt">>
-): Promise<Bet | null> {
+  input: Partial<{
+    sport: string;
+    league?: string | null;
+    event: string;
+    market: string;
+    odds: number;
+    stake: number;
+    status: BetStatus;
+    settledAt?: Date | null;
+    notes?: string | null;
+  }>
+) {
   const existing = await prisma.bet.findUnique({ where: { id } });
   if (!existing) return null;
 
@@ -106,7 +116,7 @@ export async function updateBet(
   });
 }
 
-export async function deleteBet(id: string): Promise<boolean> {
+export async function deleteBet(id: string) {
   try {
     await prisma.bet.delete({ where: { id } });
     return true;
