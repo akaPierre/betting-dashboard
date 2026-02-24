@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum BetStatus {
+  pending
+  won
+  lost
+  push
+}
+
+model BankrollConfig {
+  id              Int     @id @default(1)
+  initialBankroll Float
+  unitSize        Float
+  currency        String
+}
+
+model Bet {
+  id         String    @id @default(cuid())
+  createdAt  DateTime  @default(now())
+  settledAt  DateTime?
+  sport      String
+  league     String?
+  event      String
+  market     String
+  odds       Float
+  stake      Float
+  status     BetStatus
+  profit     Float
+  notes      String?
+}
