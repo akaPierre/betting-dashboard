@@ -1,5 +1,4 @@
-// import type { Bet } from "../types/bet";
-import type { Bet } from "@prisma/client";
+import type { Bet } from "../types/bet";
 import type { BankrollConfig, BankrollMetrics } from "../types/bankroll";
 import type {
   DailyProfit,
