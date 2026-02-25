@@ -1,13 +1,13 @@
 import * as store from "./store";
 
-export function seedTestData() {
-  store.setConfig({
+export async function seedTestData() {
+  await store.setConfig({
     initialBankroll: 1000,
     unitSize: 0.01,
     currency: "R$",
   });
 
-  store.createBet({
+  await store.createBet({
     sport: "football",
     league: "Premier League",
     event: "Arsenal vs Chelsea",
@@ -16,9 +16,10 @@ export function seedTestData() {
     stake: 50,
     status: "won",
     settledAt: new Date(Date.now() - 86400000 * 5),
+    notes: null,
   });
 
-  store.createBet({
+  await store.createBet({
     sport: "basketball",
     league: "NBA",
     event: "Lakers vs Celtics",
@@ -26,20 +27,23 @@ export function seedTestData() {
     odds: 1.91,
     stake: 30,
     status: "lost",
-    settledAt: new Date(Date.now() - 86400000 * 5),
+    settledAt: new Date(Date.now() - 86400000 * 3),
+    notes: null,
   });
 
-  store.createBet({
+  await store.createBet({
     sport: "tennis",
+    league: null,
     event: "Djokovic vs Alcaraz",
     market: "Alcaraz Win",
     odds: 2.45,
     stake: 20,
     status: "won",
-    settledAt: new Date(Date.now() - 86400000 * 5),
+    settledAt: new Date(Date.now() - 86400000 * 1),
+    notes: null,
   });
 
-  store.createBet({
+  await store.createBet({
     sport: "soccer",
     league: "Brasileirão",
     event: "Flamengo vs Palmeiras",
@@ -47,5 +51,7 @@ export function seedTestData() {
     odds: 1.85,
     stake: 40,
     status: "pending",
+    settledAt: null,
+    notes: null,
   });
 }

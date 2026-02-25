@@ -1,8 +1,11 @@
 import { NextResponse } from "next/server";
 import * as bankrollService from "../../../../services/bankroll.service";
 
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
 export async function GET() {
-  const config = bankrollService.getConfig();
+  const config = await bankrollService.getConfig();
   return NextResponse.json(config);
 }
 

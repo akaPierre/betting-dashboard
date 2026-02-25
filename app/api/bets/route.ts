@@ -3,7 +3,7 @@ import * as betService from "../../../services/bet.service";
 import type { CreateBetInput } from "../../../types/bet";
 
 export async function GET() {
-  const bets = betService.getAll();
+  const bets = await betService.getAll();
   return NextResponse.json(bets);
 }
 
@@ -36,7 +36,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const bet = betService.create(body as CreateBetInput);
+    const bet = await betService.create(body as CreateBetInput);
     return NextResponse.json(bet, { status: 201 });
   } catch {
     return NextResponse.json({ error: "Invalid request body" }, { status: 400 });

@@ -6,8 +6,10 @@ import {
 } from "../../../lib/calculations";
 
 export async function GET() {
-  const bets   = await store.getAllBets();
-  const config = await store.getConfig();
+  const [bets, config] = await Promise.all([
+    store.getAllBets(),
+    store.getConfig(),
+  ]);
   const current = calculateCurrentBankroll(config.initialBankroll, bets);
   const exposure = calculateExposure(bets, current);
   return NextResponse.json(exposure);

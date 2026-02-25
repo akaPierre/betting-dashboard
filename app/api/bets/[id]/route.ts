@@ -7,7 +7,7 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> }
 ) {
   const { id } = await params;
-  const bet = betService.getById(id);
+  const bet = await betService.getById(id);
   if (!bet) {
     return NextResponse.json({ error: "Bet not found" }, { status: 404 });
   }
@@ -21,7 +21,7 @@ export async function PATCH(
   const { id } = await params;
   try {
     const body = await request.json() as UpdateBetInput;
-    const updated = betService.update(id, body);
+    const updated = await betService.update(id, body);
     if (!updated) {
       return NextResponse.json({ error: "Bet not found" }, { status: 404 });
     }
@@ -36,7 +36,7 @@ export async function DELETE(
   { params }: { params: Promise<{ id: string }> }
 ) {
   const { id } = await params;
-  const deleted = betService.remove(id);
+  const deleted = await betService.remove(id);
   if (!deleted) {
     return NextResponse.json({ error: "Bet not found" }, { status: 404 });
   }
