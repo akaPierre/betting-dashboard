@@ -178,16 +178,22 @@ export function calculateAnalytics(bets: Bet[]): AnalyticsData {
  * - Push:  0
  * - Pending: 0
  */
-export function calculateProfit(bet: Pick<Bet, "odds" | "stake" | "status">): number {
+export function calculateProfit(
+  bet: Pick<Bet, "odds" | "stake" | "status">
+): number {
   switch (bet.status) {
     case "won":
-      return parseFloat(((bet.odds - 1) * bet.stake).toFixed(2));
+      return Number(((bet.odds - 1) * bet.stake).toFixed(2));
+
     case "lost":
-      return parseFloat((-bet.stake).toFixed(2));
+      return Number((-bet.stake).toFixed(2));
+
     case "push":
     case "pending":
       return 0;
   }
+
+  return 0; // fallback to satisfy TS
 }
 
 /**
