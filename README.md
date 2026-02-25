@@ -113,7 +113,7 @@ betting-dashboard/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/betting-dashboard.git
+git clone https://github.com/akaPierre/betting-dashboard.git
 cd betting-dashboard
 ```
 
